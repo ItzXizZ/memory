@@ -1,0 +1,7 @@
+{
+  "_schema": "Semantic memory store - generalized knowledge and facts",
+  "_description": "Stores generalized knowledge about the user, their world, preferences, beliefs, and interests. Semantic memories are extracted from repeated patterns across episodic memories or from direct high-confidence statements. They represent 'knowing that' rather than 'remembering when'.",
+  "memories": [],
+  "total_count": 0,
+  "last_consolidation": null
+}

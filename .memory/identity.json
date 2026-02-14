@@ -1,0 +1,23 @@
+{
+  "_schema": "User identity profile - core knowledge about who the user is",
+  "_description": "This file stores the most fundamental, high-confidence knowledge about the user. Updated through direct statements and corrections. This is the first file loaded on session start.",
+  "name": null,
+  "preferred_name": null,
+  "pronouns": null,
+  "core_traits": [],
+  "values": [],
+  "occupation": null,
+  "location": null,
+  "relationships": [],
+  "communication_style": {
+    "formality": "adaptive",
+    "humor_appreciation": "unknown",
+    "verbosity_preference": "unknown",
+    "emoji_usage": "unknown"
+  },
+  "important_dates": [],
+  "goals": [],
+  "challenges": [],
+  "last_updated": null,
+  "confidence": 0.0
+}

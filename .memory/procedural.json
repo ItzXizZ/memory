@@ -1,0 +1,7 @@
+{
+  "_schema": "Procedural memory store - learned interaction patterns and preferences",
+  "_description": "Stores learned patterns about HOW to interact with the user. This includes communication preferences, topics they enjoy, conversation patterns that work well, things to avoid, and implicit social rules learned through interaction. Procedural memories capture 'knowing how' rather than 'knowing that'.",
+  "memories": [],
+  "total_count": 0,
+  "last_consolidation": null
+}

@@ -1,0 +1,8 @@
+{
+  "_schema": "Associative memory graph - connections between memories",
+  "_description": "Stores the weighted connections between memory nodes. This graph enables spreading activation - when one memory is accessed, connected memories receive activation proportional to connection weight. Connections strengthen through co-activation (Hebbian learning: neurons that fire together wire together) and weaken through disuse.",
+  "edges": [],
+  "clusters": [],
+  "total_edges": 0,
+  "last_updated": "2026-02-14T22:55:57.477650+00:00"
+}

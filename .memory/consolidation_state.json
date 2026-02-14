@@ -1,0 +1,22 @@
+{
+  "_schema": "Consolidation state tracker",
+  "_description": "Tracks the state of memory consolidation processes. Consolidation mimics biological sleep-based memory processing: strengthening important memories, pruning weak ones, extracting patterns from episodic into semantic memory, and updating the associative graph.",
+  "last_full_consolidation": "2026-02-14T22:56:13.186241+00:00",
+  "last_decay_pass": "2026-02-14T22:56:13.186290+00:00",
+  "last_pruning_pass": "2026-02-14T22:56:13.186301+00:00",
+  "pending_consolidations": [],
+  "consolidation_history": [
+    {
+      "timestamp": "2026-02-14T22:56:13.186241+00:00",
+      "memories_pruned": 0,
+      "semantic_extracted": 0
+    }
+  ],
+  "statistics": {
+    "total_memories_created": 0,
+    "total_memories_pruned": 0,
+    "total_memories_consolidated": 0,
+    "total_connections_formed": 0,
+    "total_connections_pruned": 0
+  }
+}

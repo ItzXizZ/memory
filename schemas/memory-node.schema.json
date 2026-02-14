@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MemoryNode",
+  "description": "A single memory node in the bio-inspired memory system",
+  "type": "object",
+  "required": ["id", "type", "content", "created_at", "activation"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^mem_[a-f0-9]{12}$",
+      "description": "Unique memory identifier"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["episodic", "semantic", "procedural"],
+      "description": "Memory type following biological memory taxonomy"
+    },
+    "content": {
+      "type": "string",
+      "description": "The core memory content - what is remembered"
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "session_id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "topic": { "type": "string" },
+        "trigger": { "type": "string", "description": "What caused this memory to form" },
+        "participants": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "emotional_valence": {
+      "type": "object",
+      "properties": {
+        "significance": {
+          "type": "number", "minimum": 0, "maximum": 1,
+          "description": "How important/meaningful this memory is (0=trivial, 1=core identity)"
+        },
+        "sentiment": {
+          "type": "number", "minimum": -1, "maximum": 1,
+          "description": "Emotional tone (-1=very negative, 0=neutral, 1=very positive)"
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Emotional tags: joy, trust, surprise, curiosity, concern, pride, etc."
+        }
+      }
+    },
+    "activation": {
+      "type": "object",
+      "required": ["current_level", "base_strength", "access_count", "last_accessed"],
+      "properties": {
+        "current_level": {
+          "type": "number", "minimum": 0, "maximum": 1,
+          "description": "Current activation level including recency boost"
+        },
+        "base_strength": {
+          "type": "number", "minimum": 0, "maximum": 1,
+          "description": "Long-term strength from repetition and significance"
+        },
+        "access_count": {
+          "type": "integer", "minimum": 0,
+          "description": "Number of times this memory has been retrieved"
+        },
+        "last_accessed": {
+          "type": "string", "format": "date-time"
+        },
+        "decay_rate": {
+          "type": "number", "minimum": 0, "maximum": 1,
+          "description": "How quickly this memory fades (0=permanent, 1=ephemeral)"
+        }
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target_id", "weight", "relation"],
+        "properties": {
+          "target_id": { "type": "string" },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+          "relation": {
+            "type": "string",
+            "enum": ["semantic", "temporal", "causal", "emotional", "contextual", "contradicts"]
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "confidence": {
+          "type": "number", "minimum": 0, "maximum": 1,
+          "description": "How confident we are in this memory's accuracy"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["direct_statement", "inference", "observation", "correction", "consolidation"],
+          "description": "How this memory was formed"
+        },
+        "consolidated": { "type": "boolean" },
+        "supersedes": {
+          "type": "array", "items": { "type": "string" },
+          "description": "Memory IDs this memory replaces (from corrections/updates)"
+        },
+        "revision_history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "timestamp": { "type": "string", "format": "date-time" },
+              "previous_content": { "type": "string" },
+              "reason": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

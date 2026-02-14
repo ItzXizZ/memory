@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "bio-memory"
+version = "1.0.0"
+description = "Bio-inspired memory system for conversational AI with dual-process retrieval"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[project.scripts]
+memory = "tools.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tools*"]
